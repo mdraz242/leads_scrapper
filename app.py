@@ -85,7 +85,8 @@ def reset():
 
 @app.route("/download")
 def download():
-    csv_path = os.path.abspath("leads.csv")
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    csv_path = os.path.join(base_dir, "leads.csv")
     if os.path.exists(csv_path):
         return send_file(csv_path, as_attachment=True)
     else:

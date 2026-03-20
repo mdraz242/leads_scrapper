@@ -16,7 +16,8 @@ DEFAULT_KEYWORD = "tobacco"
 DEFAULT_CITY = "New York, NY"
 DEFAULT_PAGES = 1
 DELAY = 1  # Reduced delay per thread, but concurrency adds up
-OUTPUT_FILE = "leads.csv"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+OUTPUT_FILE = os.path.join(BASE_DIR, "leads.csv")
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
