@@ -194,7 +194,8 @@ def run(keyword=DEFAULT_KEYWORD, city=DEFAULT_CITY, pages=DEFAULT_PAGES, progres
 
     # Use ThreadPoolExecutor for concurrent execution
     # max_workers=10 means up to 10 profiles processed at once
-    with concurrent.futures.ThreadPoolExecutor(max_workers=100) as executor:
+    # Reduced max_workers to 10 for better stability in cloud environments
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
         leads_futures = [executor.submit(process_profile, profile) for profile in profiles]
         
         for future in concurrent.futures.as_completed(leads_futures):
